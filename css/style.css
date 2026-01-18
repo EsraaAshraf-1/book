@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 0;
+}
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+    height: 10vh;
+}     
+.nav-link {
+    font-weight: 500;
+    color: #333;
+    margin: 0 5px;
+    padding: 8px 15px;
+    transition: all 0.3s;
+    position: relative;
+}    
+.nav-link:hover {
+    border: 2px rgb(193, 192, 192) solid;
+    box-shadow: 0 4px 8px rgba(124, 124, 124, 0.2);
+    color: #333;
+}
+.navbar-toggler-icon {
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: middle;
+    content: "";
+    background: no-repeat center center;
+    background-size: 100% 100%;
+    background-image: none !important;
+    position: relative;
+}
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after,
+.navbar-toggler-icon span {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #777777; 
+    left: 0;
+    transition: all 0.3s;
+}
+.navbar-toggler-icon::before {
+    top: 4px;
+}
+.navbar-toggler-icon span {
+    top: 50%;
+    transform: translateY(-50%);
+}
+.navbar-toggler-icon::after {
+    bottom: 4px;
+}
+.slide {
+    height: 90vh;
+}
+.carousel-item {
+    width: 100%;
+    height: 90vh;
+}
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+}
+.carousel-caption{
+    background-color: rgba(34, 34, 34, 0.5);
+    margin-bottom: 20px;
+    border: 1px rgb(130, 130, 130) solid;
+}
+.social-sidebar {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}       
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgb(147, 147, 147);
+    color: rgb(217, 217, 217);
+    font-size: 1.2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+.social-icon:hover {
+    color: rgb(217, 217, 217);
+    opacity: 0.7;
+}
+.div1 {
+    background-image: url(https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80);
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.book1 {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+.book1::after {
+    content: '';
+    position: absolute;
+    top: 50%; 
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(103, 103, 103, 0);
+    border-radius: 50%; 
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease;
+    z-index: 1;
+    pointer-events: none; 
+}
+.book1:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+.book1:hover::after {
+    width: 300%; 
+    height: 300%;
+    background-color: rgba(109, 109, 109, 0.2);
+    border-radius: 8px; 
+}
+.book1 .card-body,
+.book1 .card-img-top {
+    position: relative;
+    z-index: 2;
+}
+.overlay2 {
+    background-color: rgba(51, 51, 51, 0.4);
+}
+.card1 {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.card1:hover {
+    transform: scale(0.93);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+.img1 {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 20% 100%);
+    transform: scalex(1.05);
+}
+.img2 {
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 0% 100%);
+    transform: scalex(1.05);
+}
+@media (max-width: 768px) {
+    #book-news .card {
+        height: auto !important;
+        margin-bottom: 1.5rem !important;
+    }
+    #book-news .card-body {
+        flex-direction: column !important;
+        height: auto !important;
+    }
+    #book-news .img-container {
+        width: 100% !important;
+        height: 50% !important;
+        flex: 0 0 auto !important;
+        order: 1;
+    }
+    #book-news .img1,
+    #book-news .img2 {
+        margin-top: 15px;
+        clip-path: none !important;
+        transform: none !important;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 0.25rem 0.25rem 0 0;
+    }
+    #book-news .card-body > div:first-child:not(.img-container) {
+        order: 2;
+        width: 100% !important;
+        padding: 1.5rem !important;
+        overflow-y: visible !important;
+    }
+    #book-news .card-body > div:last-child:not(.img-container) {
+        order: 2;
+        width: 100% !important;
+        padding: 1.5rem !important;
+        overflow-y: visible !important;
+    }
+}
+.card2 {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+.card2:hover {
+    transform: scale(1.05);
+}
+.card2 p a {
+    text-decoration: underline;
+}
+.book1 {
+    height: 80vh;
+}
